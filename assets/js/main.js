@@ -4,6 +4,7 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = [...menu.querySelectorAll("a")];
 const navSections = navLinks.map(link => document.querySelector(link.hash));
 const progress = document.querySelector(".scroll-progress");
+const heroBackdrop = document.querySelector(".hero-backdrop");
 const backTop = document.querySelector(".back-top");
 const year = new Date().getFullYear();
 document.querySelector("#copyright-year").textContent = year;
@@ -40,6 +41,9 @@ function updateScroll() {
   const scrollRange = document.documentElement.scrollHeight - innerHeight;
   const scrollTop = window.scrollY;
   progress.style.transform = `scaleX(${scrollRange > 0 ? Math.max(0, Math.min(1, scrollTop / scrollRange)) : 0})`;
+  if (document.documentElement.classList.contains("portfolio-mobile")) {
+    heroBackdrop.style.setProperty("--mobile-tint-position", `${Math.min(100, Math.max(22, 22 + scrollTop / 14))}%`);
+  }
   backTop.hidden = scrollTop < 600;
 
   const activationLine = Math.min(innerHeight * .32, 180);

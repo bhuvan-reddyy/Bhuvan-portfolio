@@ -83,23 +83,23 @@ SQLite is the default and the tested provider. To exercise SQL Server locally, s
 
 The report window uses inclusive start and exclusive end dates. Revenue clips confirmed stays to the report window and uses the rates captured at booking time. Occupancy divides confirmed property-nights by selected property capacity in nights. ADR divides attributed revenue by booked nights, and RevPAN divides it by selected property-nights. Length of stay and booking lead time describe the matching confirmed reservations. Conversion, customer cohorts, SSRS, and Power BI publishing are follow-on designs; the public browser preview demonstrates session funnel concepts with synthetic data.
 
-## Proposed cloud and event architecture
+## Proposed AWS cloud and event architecture
 
 ```mermaid
 flowchart LR
-  Users[Guest and host apps] --> APIM[Azure API Management]
-  APIM --> App[Azure App Service]
-  App --> SQL[(Azure SQL)]
-  App -. search cache .-> Redis[(Redis)]
+  Users[Guest and host apps] --> ALB[Application Load Balancer]
+  ALB --> App[Amazon ECS on Fargate]
+  App --> SQL[(Amazon RDS for SQL Server)]
+  App -. search cache .-> Redis[(Amazon ElastiCache)]
   SQL --> Worker[Outbox worker]
-  Worker --> Kafka[Kafka topics]
-  Kafka --> Notify[Notification consumer]
-  Kafka --> BI[Analytics pipeline]
-  App -. identity and secrets .-> Cloud[Managed identity and Key Vault]
-  App -. telemetry .-> Monitor[Application Insights]
+  Worker --> Topic[Amazon SNS reservation topic]
+  Topic --> Notify[SQS notifications queue]
+  Topic --> BI[SQS analytics queue]
+  App -. identity and secrets .-> Cloud[IAM task roles and Secrets Manager]
+  App -. telemetry .-> Monitor[Amazon CloudWatch]
 ```
 
-A publisher would claim outbox rows, publish with the reservation ID as the partition key, and mark them dispatched only after acknowledgement. Consumers would deduplicate event IDs and retry transient failures before routing poison messages to a dead-letter topic. Redis would cache catalog reads with a bounded TTL and invalidate entries after price or inventory changes. Booking decisions would continue to use the database. Azure SQL, Redis, Kafka, Application Insights, and Power BI are design targets. The repository contains an example Azure DevOps pipeline for build and test gates.
+A publisher would claim outbox rows and mark them dispatched only after SNS acknowledges publication. Consumers would deduplicate event IDs, retry transient failures, and move repeatedly failing messages to an SQS dead-letter queue. ElastiCache would cache catalog reads for a bounded TTL and invalidate entries after price or inventory changes. Booking decisions would continue to use the database. Blazor Server would require WebSocket routing and session affinity across app instances. This AWS architecture is a proposed deployment for the independent project. The local implementation uses SQLite by default, and the repository contains an example Azure DevOps pipeline for build and test gates.
 
 ## Delivery walkthrough
 

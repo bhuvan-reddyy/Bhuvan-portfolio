@@ -547,11 +547,45 @@
     },
     pipeline: {
       options: ["Complete record","Missing issuer","Duplicate identifier"],
-      run: record=>({ source:"Synthetic feed", steps:["Extract","Normalize","Validate",record==="Complete record"?"Load":"Quarantine"], outcome:record==="Complete record"?"Validated":record }),
+      run: record=>({ source:"Synthetic feed", steps:["Extract sample feed","Normalize fields","Validate issuer and identifier",record==="Complete record"?"Load valid records":"Quarantine rejected records"], outcome:record==="Complete record"?"Validated":record }),
     },
     reservation: {
-      options: ["Available","Already held","Confirmed"],
-      run: state=>({ state, requestedAction:"Create temporary hold", nextState:state==="Available"?"Held":state, accepted:state==="Available" }),
+      options: ["Competing holds","Retry same hold","Different nights"],
+      run: scenario => {
+        const first = { guest: "A", requestKey: "hold-a", nights: [12, 13] };
+        const second = scenario === "Retry same hold" ? first :
+          { guest: "B", requestKey: "hold-b", nights: scenario === "Different nights" ? [14, 15] : first.nights };
+        const holds = new Map();
+        const occupiedNights = new Set();
+        const results = [first, second].map(request => {
+          if (holds.has(request.requestKey)) return { guest: request.guest, status: 200, hold: holds.get(request.requestKey) };
+          if (request.nights.some(night => occupiedNights.has(night))) return { guest: request.guest, status: 409, error: "Night already held" };
+          request.nights.forEach(night => occupiedNights.add(night));
+          const hold = `H-${holds.size + 1}`;
+          holds.set(request.requestKey, hold);
+          return { guest: request.guest, status: 201, hold };
+        });
+        return { scenario, results, occupiedNights: [...occupiedNights] };
+      },
+    },
+    events: {
+      options: ["Confirmed reservation","Duplicate delivery","Consumer unavailable"],
+      run: scenario => ({
+        scenario,
+        steps: ["Commit reservation and outbox record", "Publish event to SNS", "Fan out to SQS",
+          scenario === "Consumer unavailable" ? "Retry, then send to a dead-letter queue after the configured limit" :
+            scenario === "Duplicate delivery" ? "Deduplicate using the event ID" : "Process event and acknowledge it"],
+        notificationSent: scenario !== "Consumer unavailable",
+        notifications: scenario === "Consumer unavailable" ? 0 : 1,
+      }),
+    },
+    scrum: {
+      options: ["New booking feature","QA finds a defect","Stakeholder changes a requirement"],
+      run: scenario => ({ scenario, steps: scenario === "QA finds a defect"
+        ? ["Record QA findings","Clarify acceptance criteria","Fix and retest the change","Review the increment"]
+        : scenario === "Stakeholder changes a requirement"
+          ? ["Discuss feedback at Sprint Review","Adapt the Product Backlog","Evaluate at Sprint Planning"]
+          : ["Set a Sprint Goal","Select a backlog item","Build and validate the increment","Review with stakeholders","Reflect in the Retrospective"] }),
     },
     compliance: {
       options:runs.map(row=>row.id),
@@ -564,6 +598,21 @@
         return { dataset:"Synthetic LCA examples",state,filings:sample.length,annualMedianUSD:median(sample) };
       },
     },
+    revenue: {
+      options: ["Boston","Seattle","Austin"],
+      run: city => {
+        const sample = listings.filter(listing => listing.city === city).map((listing, index) => ({
+          nightlyUSD: listing.rate, available: 7, booked: 2 + index % 4,
+        }));
+        const available = sample.reduce((total, row) => total + row.available, 0);
+        const booked = sample.reduce((total, row) => total + row.booked, 0);
+        const revenue = sample.reduce((total, row) => total + row.nightlyUSD * row.booked, 0);
+        return { city, dataset: "Fictional 7-night sample", available, booked, revenueUSD: revenue,
+          occupancy: available ? `${(100 * booked / available).toFixed(1)}%` : "—",
+          averageDailyRateUSD: booked ? Number((revenue / booked).toFixed(2)) : 0,
+          revenuePerAvailableNightUSD: available ? Number((revenue / available).toFixed(2)) : 0 };
+      },
+    },
     retrieval: {
       options:["GL-21","GL-22","GL-23"],
       run:id=>{
@@ -572,6 +621,8 @@
       },
     },
   };
+  const trace = element("ol", null, "simulation-trace");
+  trace.hidden = true;
   const playground = setup("playground",(form,output)=>{
     const next = experiments[form.elements.experiment.value];
     const select = form.elements.input;
@@ -583,11 +634,15 @@
       return option;
     }));
     output.textContent = "Choose an input and run the local simulation.";
+    trace.hidden = true;
   });
   playground.form.addEventListener("submit",()=>{
     const { experiment,input } = playground.form.elements;
     const result = experiments[experiment.value].run(input.value);
     playground.output.textContent = JSON.stringify(result,null,2);
+    trace.replaceChildren(...(result.steps ?? []).map(step => element("li", step)));
+    trace.hidden = !trace.children.length;
   });
+  playground.output.before(trace);
   playground.render();
 })();

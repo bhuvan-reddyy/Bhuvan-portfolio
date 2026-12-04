@@ -1,6 +1,7 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const desktop = matchMedia("(hover: hover) and (pointer: fine)");
+  const compact = matchMedia("(max-width: 768px)");
   const root = document.documentElement;
   const hero = document.querySelector(".hero");
   const portrait = document.querySelector(".portrait");
@@ -175,7 +176,7 @@
   }
 
   function canAnimate() {
-    return !paused && !reduced.matches && !document.hidden;
+    return !paused && !reduced.matches && !compact.matches && !root.classList.contains("recruiter-view") && !document.hidden;
   }
 
   function schedule() {
@@ -210,7 +211,7 @@
   function sync() {
     const active = canAnimate();
     const animateHero = active && visible.has(hero);
-    toggle.hidden = reduced.matches;
+    toggle.hidden = reduced.matches || compact.matches;
     hero.classList.toggle("hero-active", animateHero);
     if (!animateHero && rotationTimer) {
       clearInterval(rotationTimer);
@@ -220,8 +221,10 @@
       cancelAnimationFrame(frame);
       frame = 0;
       resetPointer();
-      if (visible.has(hero)) networkScene(false);
-      spheres.forEach(scene => { if (visible.has(scene.canvas)) drawSphere(scene, 4500); });
+      if (!compact.matches && !root.classList.contains("recruiter-view")) {
+        if (visible.has(hero)) networkScene(false);
+        spheres.forEach(scene => { if (visible.has(scene.canvas)) drawSphere(scene, 4500); });
+      }
       return;
     }
     if (animateHero && !rotationTimer) {
@@ -252,11 +255,13 @@
   [hero, ...spheres.map(scene => scene.canvas)].forEach(el => sceneObserver.observe(el));
   new ResizeObserver(sync).observe(hero);
   reduced.addEventListener("change", sync);
+  compact.addEventListener("change", sync);
   desktop.addEventListener("change", () => {
     resetPointer();
     sync();
   });
   document.addEventListener("visibilitychange", sync);
+  document.addEventListener("portfolio-motion-change", sync);
   document.addEventListener("keydown", resetPointer);
   root.addEventListener("pointerleave", resetPointer);
   window.addEventListener("blur", resetPointer);
