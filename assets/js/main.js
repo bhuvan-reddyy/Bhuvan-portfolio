@@ -8,15 +8,6 @@ const backTop = document.querySelector(".back-top");
 const year = new Date().getFullYear();
 document.querySelector("#copyright-year").textContent = year;
 
-function monthIndex(date) {
-  return date.getUTCFullYear() * 12 + date.getUTCMonth();
-}
-
-const priorMonths = monthIndex(new Date("2024-08-01")) - monthIndex(new Date("2022-02-01"));
-const currentMonths = Math.max(0, monthIndex(new Date()) - monthIndex(new Date("2025-08-01")));
-const fullYears = Math.floor((priorMonths + currentMonths) / 12);
-document.querySelector("[data-experience]").textContent = `${String(fullYears).padStart(2,"0")}+`;
-
 function setMenu(open) {
   menu.toggleAttribute("data-open", open);
   menuToggle.setAttribute("aria-expanded", open);
