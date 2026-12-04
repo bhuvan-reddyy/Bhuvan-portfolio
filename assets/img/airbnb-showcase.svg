@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title">
+  <title id="title">Airbnb Data Analytics conceptual interface</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#261424"/><stop offset="1" stop-color="#080b18"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ff8d9b"/><stop offset="1" stop-color="#ffc17c"/></linearGradient>
+    <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#ff8d9b" stop-opacity=".49"/><stop offset="1" stop-color="#ffc17c" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ff8d9b" stop-opacity=".22"/><stop offset="1" stop-color="#ff8d9b" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#dbe8ff" stroke-opacity=".065"/></pattern>
+  </defs>
+  <rect width="960" height="560" rx="28" fill="url(#bg)"/>
+  <rect width="960" height="560" rx="28" fill="url(#grid)"/>
+  <ellipse cx="765" cy="49" rx="430" ry="340" fill="url(#glow)"/>
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="31" y="28" width="898" height="501" rx="19" fill="#0c1426" fill-opacity=".96" stroke="#ff8d9b" stroke-opacity=".32" stroke-width="1.4"/>
+    <path d="M32 77h895M233 78v449" stroke="#8ba9d8" stroke-opacity=".22"/>
+    <g fill="url(#accent)"><circle cx="54" cy="53" r="4"/><circle cx="70" cy="53" r="4" opacity=".55"/><circle cx="86" cy="53" r="4" opacity=".27"/></g>
+    <text x="107" y="57" fill="#b8c6df" font-family="monospace" font-size="12" letter-spacing="1.4">CONCEPTUAL RENTAL ANALYTICS</text>
+    <rect x="825" y="41" width="83" height="24" rx="7" fill="#ff8d9b" fill-opacity=".15"/>
+    <text x="866" y="57" text-anchor="middle" fill="#ff8d9b" font-size="11" font-weight="700">SAMPLE UI</text>
+    <text x="52" y="113" fill="#889abb" font-size="13" letter-spacing="1.4">WORKSPACE</text>
+    <g transform="translate(48 127)"><rect width="168" height="34" rx="8" fill="#ff8d9b" fill-opacity="0.16"/><circle cx="13" cy="17" r="3" fill="#ff8d9b"/><text x="24" y="22" fill="#f4f9ff" font-size="13">Market overview</text></g><g transform="translate(48 169)"><rect width="168" height="34" rx="8" fill="#8493bd" fill-opacity="0.06"/><circle cx="13" cy="17" r="3" fill="#6482a7"/><text x="24" y="22" fill="#aebfda" font-size="13">Listing attributes</text></g><g transform="translate(48 211)"><rect width="168" height="34" rx="8" fill="#8493bd" fill-opacity="0.06"/><circle cx="13" cy="17" r="3" fill="#6482a7"/><text x="24" y="22" fill="#aebfda" font-size="13">Pricing trends</text></g><g transform="translate(48 253)"><rect width="168" height="34" rx="8" fill="#8493bd" fill-opacity="0.06"/><circle cx="13" cy="17" r="3" fill="#6482a7"/><text x="24" y="22" fill="#aebfda" font-size="13">Dashboard</text></g>
+    <g transform="translate(50 386)">
+      <rect width="165" height="107" rx="11" fill="#ff8d9b" fill-opacity=".08" stroke="#ff8d9b" stroke-opacity=".24"/>
+      <text x="13" y="26" fill="#b2c9db" font-size="12">Data sources</text>
+      <text x="13" y="69" fill="url(#accent)" font-size="36" font-weight="700">03</text>
+      <path d="M100 77l10-12 12 4 11-17 12 2" stroke="#ffc17c" stroke-width="2" fill="none"/>
+    </g>
+    <text x="258" y="125" fill="#f1f7ff" font-size="32" font-weight="700">Airbnb Data Analytics</text>
+    <text x="260" y="150" fill="#9ab1d0" font-size="13" letter-spacing=".35">Listing profiles · Rates · Market trends</text>
+    <g transform="translate(258 172)">
+      <rect width="640" height="175" rx="11" fill="#101e35" stroke="#ffc17c" stroke-opacity=".24"/>
+      <path d="M43 50h554M43 81h554M43 113h554M43 147h554" fill="none" stroke="#d8e6ff" stroke-opacity=".12" stroke-dasharray="4 5"/>
+      <text x="19" y="28" fill="#afc5df" font-size="12">Illustrative activity</text>
+      <rect x="49" y="122.03999999999999" width="19" height="24.96" rx="3" fill="url(#accent)" opacity="0.46"/><rect x="91" y="99.96000000000001" width="19" height="47.04" rx="3" fill="url(#accent)" opacity="0.495"/><rect x="133" y="108.6" width="19" height="38.400000000000006" rx="3" fill="url(#accent)" opacity="0.53"/><rect x="175" y="86.52" width="19" height="60.480000000000004" rx="3" fill="url(#accent)" opacity="0.5650000000000001"/><rect x="217" y="89.4" width="19" height="57.599999999999994" rx="3" fill="url(#accent)" opacity="0.6000000000000001"/><rect x="259" y="82.67999999999999" width="19" height="64.32000000000001" rx="3" fill="url(#accent)" opacity="0.635"/><rect x="301" y="91.32000000000001" width="19" height="55.67999999999999" rx="3" fill="url(#accent)" opacity="0.67"/><rect x="343" y="73.08" width="19" height="73.92" rx="3" fill="url(#accent)" opacity="0.7050000000000001"/><rect x="385" y="81.72" width="19" height="65.28" rx="3" fill="url(#accent)" opacity="1"/><rect x="427" y="61.56" width="19" height="85.44" rx="3" fill="url(#accent)" opacity="0.7750000000000001"/><rect x="469" y="75" width="19" height="72" rx="3" fill="url(#accent)" opacity="0.81"/><rect x="511" y="58.67999999999999" width="19" height="88.32000000000001" rx="3" fill="url(#accent)" opacity="0.845"/>
+    </g>
+    <g transform="translate(258 368)">
+      <rect width="640" height="133" rx="11" fill="#101e35" stroke="#ff8d9b" stroke-opacity=".22"/>
+      <g transform="translate(17 14)"><rect width="608" height="33" rx="6" fill="#bed4ff" fill-opacity=".055"/><circle cx="13" cy="17" r="4" fill="#ff8d9b"/><text x="28" y="22" fill="#dbe7f7" font-size="13">Listing type</text><rect x="494" y="7" width="104" height="19" rx="6" fill="#ff8d9b" fill-opacity=".15"/><text x="546" y="21" text-anchor="middle" fill="#ff8d9b" font-size="12">Group</text></g><g transform="translate(17 52)"><rect width="608" height="33" rx="6" fill="#bed4ff" fill-opacity=".055"/><circle cx="13" cy="17" r="4" fill="#ffc17c"/><text x="28" y="22" fill="#dbe7f7" font-size="13">Nightly price</text><rect x="494" y="7" width="104" height="19" rx="6" fill="#ffc17c" fill-opacity=".15"/><text x="546" y="21" text-anchor="middle" fill="#ffc17c" font-size="12">Measure</text></g><g transform="translate(17 90)"><rect width="608" height="33" rx="6" fill="#bed4ff" fill-opacity=".055"/><circle cx="13" cy="17" r="4" fill="#ff8d9b"/><text x="28" y="22" fill="#dbe7f7" font-size="13">Market segment</text><rect x="494" y="7" width="104" height="19" rx="6" fill="#ff8d9b" fill-opacity=".15"/><text x="546" y="21" text-anchor="middle" fill="#ff8d9b" font-size="12">Filter</text></g>
+    </g>
+  </g>
+</svg>

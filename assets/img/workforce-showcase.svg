@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title">
+  <title id="title">H-1B Intelligence conceptual interface</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#19143b"/><stop offset="1" stop-color="#080b18"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#b495ff"/><stop offset="1" stop-color="#55d7fa"/></linearGradient>
+    <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#b495ff" stop-opacity=".49"/><stop offset="1" stop-color="#55d7fa" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#b495ff" stop-opacity=".22"/><stop offset="1" stop-color="#b495ff" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#dbe8ff" stroke-opacity=".065"/></pattern>
+  </defs>
+  <rect width="960" height="560" rx="28" fill="url(#bg)"/>
+  <rect width="960" height="560" rx="28" fill="url(#grid)"/>
+  <ellipse cx="765" cy="49" rx="430" ry="340" fill="url(#glow)"/>
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="31" y="28" width="898" height="501" rx="19" fill="#0c1426" fill-opacity=".96" stroke="#b495ff" stroke-opacity=".32" stroke-width="1.4"/>
+    <path d="M32 77h895M233 78v449" stroke="#8ba9d8" stroke-opacity=".22"/>
+    <g fill="url(#accent)"><circle cx="54" cy="53" r="4"/><circle cx="70" cy="53" r="4" opacity=".55"/><circle cx="86" cy="53" r="4" opacity=".27"/></g>
+    <text x="107" y="57" fill="#b8c6df" font-family="monospace" font-size="12" letter-spacing="1.4">SYNTHETIC WORKFORCE ANALYTICS</text>
+    <rect x="825" y="41" width="83" height="24" rx="7" fill="#b495ff" fill-opacity=".15"/>
+    <text x="866" y="57" text-anchor="middle" fill="#b495ff" font-size="11" font-weight="700">SAMPLE UI</text>
+    <text x="52" y="113" fill="#889abb" font-size="13" letter-spacing="1.4">WORKSPACE</text>
+    <g transform="translate(48 127)"><rect width="168" height="34" rx="8" fill="#b495ff" fill-opacity="0.16"/><circle cx="13" cy="17" r="3" fill="#b495ff"/><text x="24" y="22" fill="#f4f9ff" font-size="13">Employer overview</text></g><g transform="translate(48 169)"><rect width="168" height="34" rx="8" fill="#8493bd" fill-opacity="0.06"/><circle cx="13" cy="17" r="3" fill="#6482a7"/><text x="24" y="22" fill="#aebfda" font-size="13">Wage analysis</text></g><g transform="translate(48 211)"><rect width="168" height="34" rx="8" fill="#8493bd" fill-opacity="0.06"/><circle cx="13" cy="17" r="3" fill="#6482a7"/><text x="24" y="22" fill="#aebfda" font-size="13">Worksite geography</text></g><g transform="translate(48 253)"><rect width="168" height="34" rx="8" fill="#8493bd" fill-opacity="0.06"/><circle cx="13" cy="17" r="3" fill="#6482a7"/><text x="24" y="22" fill="#aebfda" font-size="13">Petition decisions</text></g>
+    <g transform="translate(50 386)">
+      <rect width="165" height="107" rx="11" fill="#b495ff" fill-opacity=".08" stroke="#b495ff" stroke-opacity=".24"/>
+      <text x="13" y="26" fill="#b2c9db" font-size="12">Explorer views</text>
+      <text x="13" y="69" fill="url(#accent)" font-size="36" font-weight="700">06</text>
+      <path d="M100 77l10-12 12 4 11-17 12 2" stroke="#55d7fa" stroke-width="2" fill="none"/>
+    </g>
+    <text x="258" y="125" fill="#f1f7ff" font-size="32" font-weight="700">H-1B Intelligence</text>
+    <text x="260" y="150" fill="#9ab1d0" font-size="13" letter-spacing=".35">Employers · Geography · Offered wage</text>
+    <g transform="translate(258 172)">
+      <rect width="640" height="175" rx="11" fill="#101e35" stroke="#55d7fa" stroke-opacity=".24"/>
+      <path d="M43 50h554M43 81h554M43 113h554M43 147h554" fill="none" stroke="#d8e6ff" stroke-opacity=".12" stroke-dasharray="4 5"/>
+      <text x="19" y="28" fill="#afc5df" font-size="12">Illustrative activity</text>
+      <polygon points="52,147 52,110 94,101 136,106 178,84 220,90 262,74 304,83 346,69 388,75 430,61 472,63 514,53 514,147" fill="url(#fade)"/><polyline points="52,110 94,101 136,106 178,84 220,90 262,74 304,83 346,69 388,75 430,61 472,63 514,53" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="388" cy="75" r="6" fill="#55d7fa" stroke="#f6f2ff" stroke-width="2"/>
+    </g>
+    <g transform="translate(258 368)">
+      <rect width="640" height="133" rx="11" fill="#101e35" stroke="#b495ff" stroke-opacity=".22"/>
+      <g transform="translate(17 14)"><rect width="608" height="33" rx="6" fill="#bed4ff" fill-opacity=".055"/><circle cx="13" cy="17" r="4" fill="#b495ff"/><text x="28" y="22" fill="#dbe7f7" font-size="13">Aster Systems</text><rect x="494" y="7" width="104" height="19" rx="6" fill="#b495ff" fill-opacity=".15"/><text x="546" y="21" text-anchor="middle" fill="#b495ff" font-size="12">Boston</text></g><g transform="translate(17 52)"><rect width="608" height="33" rx="6" fill="#bed4ff" fill-opacity=".055"/><circle cx="13" cy="17" r="4" fill="#55d7fa"/><text x="28" y="22" fill="#dbe7f7" font-size="13">Beacon Research</text><rect x="494" y="7" width="104" height="19" rx="6" fill="#55d7fa" fill-opacity=".15"/><text x="546" y="21" text-anchor="middle" fill="#55d7fa" font-size="12">Austin</text></g><g transform="translate(17 90)"><rect width="608" height="33" rx="6" fill="#bed4ff" fill-opacity=".055"/><circle cx="13" cy="17" r="4" fill="#b495ff"/><text x="28" y="22" fill="#dbe7f7" font-size="13">Cedar Data Lab</text><rect x="494" y="7" width="104" height="19" rx="6" fill="#b495ff" fill-opacity=".15"/><text x="546" y="21" text-anchor="middle" fill="#b495ff" font-size="12">Seattle</text></g>
+    </g>
+  </g>
+</svg>
