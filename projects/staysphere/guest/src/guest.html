@@ -1,0 +1,67 @@
+<main>
+  <header>
+    <p class="eyebrow">StaySphere / Angular guest app</p>
+    <h1>Find your next stay.</h1>
+    <p>Synthetic property inventory. Explore a reservation from search to mock confirmation.</p>
+    <a href="/host" target="_blank" rel="noopener">Open Blazor host workspace</a>
+  </header>
+  <section aria-labelledby="discover" class="panel">
+    <h2 id="discover">Property discovery</h2>
+    <form [formGroup]="form" (ngSubmit)="search()" class="filters">
+      <label>City <select formControlName="city"><option value="">All cities</option><option>Boston</option><option>Austin</option><option>Seattle</option></select></label>
+      <label>Category <select formControlName="category"><option value="">All categories</option><option>Apartment</option><option>House</option></select></label>
+      <label>Amenity <select formControlName="amenity"><option value="">Any amenity</option><option>Workspace</option><option>Kitchen</option><option>Parking</option></select></label>
+      <label>Check-in <input type="date" [min]="today" formControlName="checkIn"></label>
+      <label>Check-out <input type="date" [min]="today" formControlName="checkOut"></label>
+      <label>Guests <input type="number" min="1" max="20" formControlName="guests"></label>
+      <label>Max price per night <input type="number" min="1" max="10000" formControlName="maxPrice"></label>
+      <label>Sort <select formControlName="sort"><option value="price">Lowest price</option><option value="capacity">Guest capacity</option></select></label>
+      <button type="submit" [disabled]="busy()">Search available stays</button>
+    </form>
+    <p role="alert" [hidden]="!error()">{{ error() }}</p>
+    <p role="status" [hidden]="!status()">{{ status() }}</p>
+    @if (results(); as data) {
+      <p>{{ data.total }} available {{ data.total === 1 ? 'property' : 'properties' }} for the selected dates.</p>
+      <div class="listings">
+        @for (item of data.items; track item.id) {
+          <article>
+            <div class="property-art" [class.house]="item.category === 'House'" aria-hidden="true">
+              <svg viewBox="0 0 320 130" fill="none">
+                <path d="M0 106h320M45 109V72l48-30 39 26 34-16 58 34v23M108 111V65l63-42 62 42v46M154 110V81h30v29M129 79h12v12h-12m67-12h12v12h-12" stroke="currentColor" stroke-width="2"/>
+                <circle cx="259" cy="36" r="15" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="listing-body">
+              <h3>{{ item.name }}</h3><p>{{ item.city }} · {{ item.category }} · {{ item.capacity }} guests</p>
+              <p>{{ item.amenities }}</p><strong>{{ item.nightlyCents / 100 | currency }} / night</strong>
+              <button type="button" (click)="hold(item.id)" [disabled]="busy()">Place hold</button>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="pager">
+        <button type="button" (click)="page(data.page - 1)" [disabled]="data.page === 1 || busy()">Previous</button>
+        <span>Page {{ data.page }}</span>
+        <button type="button" (click)="page(data.page + 1)" [disabled]="data.total <= data.page * data.pageSize || busy()">Next</button>
+      </div>
+    }
+  </section>
+  <section aria-labelledby="bookings" class="panel">
+    <h2 id="bookings">Your demo reservations</h2>
+    <button type="button" (click)="refresh()" [disabled]="busy()">Refresh reservations</button>
+    @for (booking of bookings(); track booking.id) {
+      <div class="booking">
+        <strong>Property {{ booking.propertyId }} · {{ booking.status }}</strong>
+        <p>{{ booking.checkIn }} to {{ booking.checkOut }} · {{ booking.guests }} guests · {{ booking.totalCents / 100 | currency }}</p>
+        @if (booking.status === 'Held') {
+          <button type="button" (click)="transition(booking.id, 'confirm')" [disabled]="busy()">Confirm mock payment</button>
+        }
+        @if (booking.status === 'Held' || booking.status === 'Confirmed') {
+          <button type="button" (click)="transition(booking.id, 'cancel')" [disabled]="busy()">Cancel reservation</button>
+        }
+      </div>
+    } @empty {
+      <p>Place a hold to start a reservation.</p>
+    }
+  </section>
+</main>

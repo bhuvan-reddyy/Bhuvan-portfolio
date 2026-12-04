@@ -1,1 +1,8 @@
 /.drafts/
+/projects/staysphere/**/bin/
+/projects/staysphere/**/obj/
+/projects/staysphere/**/*TestResults/
+/projects/staysphere/**/*.db*
+/projects/staysphere/guest/.angular/
+/projects/staysphere/guest/dist/
+/projects/staysphere/guest/node_modules/

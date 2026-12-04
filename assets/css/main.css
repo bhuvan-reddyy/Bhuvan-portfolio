@@ -295,7 +295,6 @@ pre.demo-output { white-space: pre-wrap; min-height: 160px; font: .86rem/1.65 va
 .marquee.motion-visible > div { animation-play-state: running; }
 .marquee:hover > div { animation-play-state: paused; }
 .marquee b { display: inline-flex; align-items: center; gap: 7px; margin-right: 7px; padding: 7px 10px; background: #111; border: 1px solid #333; border-radius: 5px; color: #ddd; font: 500 .76rem var(--mono); }
-.marquee svg { filter: grayscale(1); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .achievement { overflow: clip; }
 .achievement img { width: 100%; height: 140px; object-fit: contain; padding: 8px; background: #0c0c0c; filter: grayscale(1); }
@@ -305,7 +304,7 @@ pre.demo-output { white-space: pre-wrap; min-height: 160px; font: .86rem/1.65 va
 .credential-grid a:hover { background: #1d1d1d; }
 .credential-grid small { display: block; color: #a1a1aa; }
 .credential-grid a > svg { margin-left: auto; }
-.institution-logo { display: block; width: 136px; max-height: 53px; object-fit: contain; object-position: left center; margin-bottom: 7px; padding: 5px; border-radius: 4px; background: #fff; filter: grayscale(1); }
+.institution-logo { display: block; width: 136px; max-height: 53px; object-fit: contain; object-position: left center; margin-bottom: 7px; padding: 5px; border-radius: 4px; background: #fff; }
 .institution-logo-light { width: min(100%,210px); background: #1a1a1a; }
 .contact-section { background: radial-gradient(ellipse at 75% 40%,#181818,transparent 63%) #000; }
 .contact-panel { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0,1.26fr) minmax(0,1fr); gap: clamp(15px,4vw,46px); align-items: center; padding: clamp(15px,4.4vw,57px); border: 1px solid #414141; background: #0b0b0b; }
@@ -460,8 +459,6 @@ pre.demo-output { white-space: pre-wrap; min-height: 160px; font: .86rem/1.65 va
 .achievement-art { display: grid; place-items: center; min-height: 113px; border-bottom: 1px solid #526e914a; color: #f4fbff; background: radial-gradient(ellipse at 20% 0%,#39466f,transparent 60%),linear-gradient(120deg,#131c3a,#241b3c); }
 .achievement-art.api-art { background: radial-gradient(ellipse at 76% 20%,#214d59,transparent 56%),linear-gradient(120deg,#182739,#172133); }
 .achievement-art svg { width: 42px; height: 42px; filter: drop-shadow(0 0 10px #8ccfff8f); }
-.institution-logo { filter: none; }
-.marquee svg { filter: none; }
 
 .image-dialog { position: fixed; width: min(calc(100% - 24px),1050px); max-height: calc(100dvh - 25px); padding: 0; color: white; background: #0a0c12; border: 1px solid #ffffff4f; border-radius: 16px; overflow: auto; cursor: auto; }
 .image-dialog[open] { animation: dialog-enter .23s ease both; }

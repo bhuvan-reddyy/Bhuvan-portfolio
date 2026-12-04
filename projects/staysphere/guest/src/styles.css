@@ -1,0 +1,28 @@
+:root { color-scheme:dark; font:16px/1.55 system-ui,sans-serif; color:#f7f5ff; background:#141325; }
+body { margin:0; }
+main { width:min(1160px,calc(100% - 32px)); margin:auto; padding:48px 0; }
+h1 { font-size:clamp(2.6rem,8vw,5.5rem); letter-spacing:-.075em; line-height:1; margin:9px 0; }
+h2,h3 { line-height:1.2; }
+header { padding:clamp(15px,4vw,42px); border:1px solid #665875; border-radius:19px; background:radial-gradient(ellipse at 90% 0%,#603456,transparent 70%),#211b36; }
+.eyebrow { text-transform:uppercase; letter-spacing:.16em; color:#ffbfaa; font:13px ui-monospace,monospace; }
+p { color:#d4c9df; }
+a { color:#ffe0b5; }
+.panel { margin:17px 0; padding:clamp(13px,2.3vw,24px); border:1px solid #575069; border-radius:14px; background:#262037; }
+.panel h2 { margin-top:0; }
+.filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr)); gap:8px; align-items:end; }
+label { display:grid; gap:3px; font-size:.88rem; }
+input,select,button { min-height:44px; min-width:0; font:inherit; color:#fff; background:#352b46; border:1px solid #746486; border-radius:8px; padding:6px 9px; }
+button { background:#ffd2a5; color:#231a2d; font-weight:700; cursor:pointer; }
+button:disabled { opacity:.6; cursor:default; }
+.listings { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,213px),1fr)); gap:10px; }
+.listings article { border:1px solid #625575; overflow:hidden; border-radius:10px; background:#322943; }
+.property-art { color:#ffd4b2; background:radial-gradient(ellipse at 75% 30%,#a55e79,#51345e 63%); }
+.property-art.house { color:#ffedc3; background:radial-gradient(ellipse at 78% 30%,#a76764,#583958 63%); }
+.property-art svg { display:block; max-height:120px; width:100%; }
+.listing-body { display:grid; gap:7px; padding:11px; }
+.listing-body h3,.listing-body p { margin:0; }
+.pager { display:flex; align-items:center; gap:9px; margin-top:10px; }
+.booking { border-top:1px solid #5b506c; padding:10px 0; margin-top:10px; }
+.booking button { margin:0 6px 4px 0; }
+[role=alert] { color:#ffd2cd; }
+:focus-visible { outline:2px solid #ffd2a5; outline-offset:3px; }

@@ -1,0 +1,32 @@
+{
+  "/api/**": {
+    "target": "http://localhost:5165",
+    "secure": false
+  },
+  "/host": {
+    "target": "http://localhost:5165",
+    "secure": false
+  },
+  "/demo/**": {
+    "target": "http://localhost:5165",
+    "secure": false
+  },
+  "/_framework/**": {
+    "target": "http://localhost:5165",
+    "secure": false
+  },
+  "/_blazor/**": {
+    "target": "http://localhost:5165",
+    "secure": false,
+    "ws": true
+  },
+  "/_blazor": {
+    "target": "http://localhost:5165",
+    "secure": false,
+    "ws": true
+  },
+  "/staysphere.css": {
+    "target": "http://localhost:5165",
+    "secure": false
+  }
+}
