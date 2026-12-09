@@ -1,12 +1,38 @@
-# Bhuvan-portfolio
+# Bhuvan portfolio
 
-Static portfolio built with HTML, CSS, Canvas and JavaScript. From the repository root, run:
+The existing portfolio is now a React app served by Vite. The homepage, résumé links, six projects, data explorer, and mobile navigation use the same content and anchors as the original site.
 
-```powershell
-python -m http.server 5500 --bind 127.0.0.1
+## Run locally
+
+Use Node 22 and run these commands from `Bhuvan-portfolio/`.
+
+```sh
+npm ci
+npm run dev -- --host 0.0.0.0 --port 5500
 ```
 
-Open [the local portfolio](http://localhost:5500/). The page runs directly from the static files.
+Open [localhost:5500](http://localhost:5500/). For a phone on the same Wi-Fi, use the network address printed by Vite. To create the deployable static site, run `npm run build`. Its output is in `dist/`.
+
+## Folder map
+
+| Path | What to edit |
+| --- | --- |
+| `src/App.jsx` | Homepage section order |
+| `src/layout/` | Header, footer, navigation, and dialogs |
+| `src/sections/` | Homepage sections such as Experience, Technology, and Projects |
+| `src/features/projects/` | Individual case studies and their demo markup |
+| `src/features/motion/` | Viewport entrances, project cover wipes, and shared motion styles |
+| `src/features/staysphere/` | Step-by-step booking conflict walkthrough |
+| `src/features/portrait/` | React portrait, Canvas 2D renderer, and hero styles |
+| `src/features/esg/` | Issuer walkthrough and illustrative string, Boolean, and revenue list rules |
+| `src/features/h1b/` | Public cap-season comparison markup |
+| `src/site/` | Starts the existing portfolio interactions after React renders |
+| `assets/js/` | Existing navigation, demos, search, Pulse, and data explorer behavior |
+| `assets/css/` | Existing shared styles |
+| `assets/img/`, `assets/cv/`, `assets/data/` | Images, résumé, and published data |
+| `projects/staysphere/` | Independent StaySphere application |
+
+The portrait renderer samples the actual headshot into a warm, dithered square-pixel grid across the hero. The grid remains visible after the entrance and is drawn immediately when reduced motion is enabled. A tinted headshot is the fallback if Canvas 2D is unavailable. Python is unnecessary for the portfolio runtime.
 
 ## Developer Pulse and mobile navigation
 

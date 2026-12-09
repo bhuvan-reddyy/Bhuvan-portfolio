@@ -1,0 +1,52 @@
+.weather-snapshot {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 1rem;
+  padding: clamp(0.75rem, 2vw, 1.15rem);
+  border: 1px solid var(--line-bright);
+  border-radius: 0.6rem;
+  background: #12171d;
+}
+
+.weather-snapshot label {
+  display: grid;
+  gap: 0.25rem;
+  width: min(100%, 13rem);
+  font-size: 0.85rem;
+}
+
+.weather-snapshot select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #62707d;
+  border-radius: 0.35rem;
+  background: #161e28;
+  color: #f5f9fc;
+}
+
+.weather-snapshot .weather-answer {
+  color: #eff6fa;
+}
+
+.weather-snapshot table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.68rem, 1.6vw, 0.87rem);
+}
+
+.weather-snapshot :is(td, th) {
+  padding: 0.45rem 0.12rem;
+  border-bottom: 1px solid #394653;
+  text-align: left;
+}
+
+.weather-credit {
+  font-size: 0.8rem;
+}
+
+.weather-credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}

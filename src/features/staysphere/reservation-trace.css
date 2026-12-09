@@ -1,0 +1,49 @@
+.reservation-trace {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(0.9rem, 2.8vw, 1.55rem);
+  border: 1px solid
+    color-mix(in srgb, var(--project-accent, #9ebfd6) 40%, #292929);
+  border-radius: 0.75rem;
+  background: #10151b;
+}
+
+.reservation-trace-source {
+  color: #b6c3cf;
+  font-size: 0.84rem;
+  margin-top: 0.25rem;
+}
+
+.reservation-trace-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.reservation-trace-stages > div {
+  padding: 0.65rem;
+  border: 1px solid #39434d;
+  border-radius: 0.45rem;
+}
+
+.reservation-trace-stages dt {
+  font-size: 0.8rem;
+  color: #becbd5;
+}
+
+.reservation-trace-stages dd {
+  margin: 0;
+  color: #f0f5f9;
+  font-weight: 650;
+}
+
+.reservation-trace-detail {
+  margin: 0;
+  color: #dce3e8;
+}
+
+.reservation-trace details p {
+  margin-top: 0.45rem;
+}

@@ -320,8 +320,6 @@ pre.demo-output { white-space: pre-wrap; min-height: 160px; font: .86rem/1.65 va
 .page-footer { padding: 16px 0; border-top: 1px solid var(--line); }
 .page-footer .shell { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: .875rem; }
 .back-top { position: fixed; right: 13px; bottom: 13px; z-index: 5; }
-.is-revealed { animation: reveal .52s var(--reveal-delay,0ms) both; }
-@keyframes reveal { from { opacity: .38; transform: translateY(15px); } }
 
 .pointer-dot, .pointer-ring, .pointer-trail, .pointer-spotlight { position: fixed; pointer-events: none; opacity: 0; }
 .pointer-dot, .pointer-ring { inset: 0 auto auto 0; border-radius: 50%; z-index: 11; }
@@ -394,7 +392,7 @@ pre.demo-output { white-space: pre-wrap; min-height: 160px; font: .86rem/1.65 va
   .marquee span:nth-child(2) { display: none; }
 }
 .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }
-.motion-paused .is-revealed, .motion-paused .role-enter, .motion-paused .detail-body { animation: none !important; }
+.motion-paused .role-enter, .motion-paused .detail-body { animation: none !important; }
 
 .about-resume { margin-top: 18px; }
 .footer-resume { display: flex; flex-wrap: wrap; gap: 0 16px; }
@@ -436,8 +434,6 @@ pre.demo-output { white-space: pre-wrap; min-height: 160px; font: .86rem/1.65 va
   .visual-trigger:hover::after { opacity: 1; }
   .visual-trigger:hover img { transform: scale(1.035); }
 }
-.visual-reveal.is-visual-visible { animation: visual-appear .55s ease both; }
-@keyframes visual-appear { from { opacity: .5; transform: translateY(11px) scale(.99); } }
 .feature-grid .case-console { grid-column: 1 / -1; order: initial; }
 .featured-case .feature-grid:has(.case-cover) {
   background: radial-gradient(ellipse at 93% 13%,color-mix(in srgb,var(--project-accent),transparent 91%),transparent 59%),#101010;
@@ -479,4 +475,3 @@ html:has(.image-dialog[open]) { overflow: hidden; }
   .motion-visible .diagram li:not(:last-child)::before,.motion-visible .pipeline li:not(:last-child)::before { animation-name: flow-packet-down; }
 }
 @keyframes flow-packet-down { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(5px); } }
-.motion-paused .visual-reveal { animation: none; }

@@ -9,16 +9,7 @@
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
   let returnFocus;
 
-  const appear = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      target.classList.add("is-visual-visible");
-      appear.unobserve(target);
-    }
-  }, { threshold: .18 });
-
   for (const trigger of triggers) {
-    appear.observe(trigger.closest("figure"));
     trigger.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof dialog.showModal !== "function") return;
       event.preventDefault();

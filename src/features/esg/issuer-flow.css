@@ -1,0 +1,317 @@
+.issuer-flow {
+  --flow-mint: #8ce8cb;
+  --flow-dark: #091514;
+  display: grid;
+  grid-column: 1 / -1;
+  gap: clamp(0.85rem, 2vw, 1.4rem);
+  padding: clamp(0.85rem, 3vw, 2rem);
+  border: 1px solid #39786a;
+  border-radius: 0.85rem;
+  background:
+    radial-gradient(ellipse at 75% 0%, #15302b, transparent 59%),
+    var(--flow-dark);
+}
+
+.issuer-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.issuer-heading h4 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.2rem, 2.8vw, 1.85rem);
+}
+
+.issuer-demo-note,
+.issuer-stage-action {
+  color: #afc8c1;
+  font-size: 0.75rem;
+}
+
+.issuer-options,
+.issuer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.issuer-options {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+
+.issuer-options legend {
+  margin-bottom: 0.35rem;
+  color: #c8ded8;
+  font-size: 0.85rem;
+}
+
+.issuer-options button[aria-pressed="true"] {
+  border-color: var(--flow-mint);
+  background: #173c32;
+  color: #e0fff5;
+}
+
+.issuer-input {
+  display: grid;
+  width: min(100%, 22rem);
+  gap: 0.3rem;
+  color: #c8ded8;
+  font-size: 0.85rem;
+}
+
+.issuer-input select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #6b9389;
+  border-radius: 0.35rem;
+  background: #132320;
+  color: #f1fff9;
+}
+
+.issuer-stages {
+  --node-offset: 1.04rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issuer-stages::before,
+.issuer-stages::after {
+  position: absolute;
+  top: var(--node-offset);
+  left: 12.5%;
+  width: 75%;
+  height: 2px;
+  pointer-events: none;
+  content: "";
+}
+
+.issuer-stages::before {
+  background: #416359;
+}
+
+.issuer-stages::after {
+  background: linear-gradient(90deg, #327d69, var(--flow-mint));
+  transform: scaleX(var(--issuer-progress, 0));
+  transform-origin: left;
+  box-shadow: 0 0 12px #8ce8cb80;
+}
+
+.issuer-stages button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  min-height: 56px;
+  justify-items: center;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 0 0.15rem;
+  border: 0;
+  background: transparent;
+  color: #d1e5df;
+  text-align: center;
+  font-size: clamp(0.67rem, 1.5vw, 0.9rem);
+}
+
+.issuer-node {
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-bottom: 0.2rem;
+  place-items: center;
+  border: 1px solid #668b80;
+  border-radius: 50%;
+  background: #142824;
+  font-family: var(--mono);
+}
+
+.issuer-stages [aria-current="step"] .issuer-node {
+  border-color: var(--flow-mint);
+  background: var(--flow-mint);
+  color: #072920;
+}
+
+.issuer-stages [data-complete="true"] .issuer-node {
+  border-color: var(--flow-mint);
+  color: var(--flow-mint);
+}
+
+.issuer-result {
+  border: 1px solid #35584f;
+  border-radius: 0.65rem;
+  background: #101f1c;
+}
+
+.issuer-result-content {
+  padding: clamp(0.7rem, 2vw, 1.1rem);
+  border-left: 3px solid var(--flow-mint);
+  border-radius: 0.6rem;
+}
+
+.issuer-result-content[data-outcome="review"] {
+  border-left-color: #f5cf88;
+}
+
+.issuer-result-content h5 {
+  margin: 0;
+  color: #f0fff9;
+  font-size: 1rem;
+}
+
+.issuer-result-content dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.5rem;
+  margin: 0.55rem 0;
+}
+
+.issuer-result-content dt {
+  color: #b4ccc4;
+  font-size: 0.75rem;
+}
+
+.issuer-result-content dd {
+  margin: 0.15rem 0 0;
+  color: var(--flow-mint);
+  overflow-wrap: anywhere;
+  font: 0.82rem/1.45 var(--mono);
+}
+
+.issuer-result-content p {
+  color: #bed6ce;
+}
+
+.esg-spec dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.esg-spec dl > div {
+  border: 1px solid var(--line-bright);
+  border-radius: 0.55rem;
+  padding: 0.8rem;
+}
+
+.esg-spec dt {
+  font-weight: 700;
+}
+.esg-spec dd {
+  margin: 0.35rem 0 0;
+  color: var(--copy);
+}
+.esg-spec a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 530px) {
+  .issuer-stage-action {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused, .recruiter-view) .issuer-stages::after {
+    transition: transform 0.58s cubic-bezier(0.2, 0.74, 0.19, 1);
+  }
+
+  html:not(.motion-paused, .recruiter-view)
+    .issuer-stages
+    [aria-current="step"]
+    .issuer-node {
+    animation: issuer-arrival 0.85s ease-out;
+  }
+
+  html:not(.motion-paused, .recruiter-view) .issuer-result-content {
+    animation: issuer-transform 0.42s cubic-bezier(0.2, 0.74, 0.19, 1) both;
+  }
+}
+
+@keyframes issuer-arrival {
+  from {
+    box-shadow:
+      0 0 0 0 #8ce8cb8c,
+      0 0 1.4rem #8ce8cba8;
+  }
+  to {
+    box-shadow:
+      0 0 0 12px #8ce8cb00,
+      0 0 0 #8ce8cb00;
+  }
+}
+
+@keyframes issuer-transform {
+  from {
+    opacity: 0.4;
+    translate: 0 0.4rem;
+  }
+}
+
+.issuer-route {
+  position: relative;
+}
+
+.issuer-packet {
+  position: absolute;
+  top: 1.04rem;
+  left: calc(12.5% + var(--issuer-progress) * 75%);
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e1fff6;
+  box-shadow:
+    0 0 7px 2px #8ce8cb,
+    0 0 16px 2px #8ce8cb80;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused, .recruiter-view) .issuer-packet {
+    transition: left 0.58s cubic-bezier(0.2, 0.74, 0.19, 1);
+  }
+}
+
+/* Share the same inset across the overview, walkthrough, and specification. */
+#esg {
+  --esg-inset: clamp(0.9rem, 3vw, 2.35rem);
+}
+
+#esg .feature-grid {
+  align-items: start;
+  column-gap: clamp(1rem, 3vw, 2.35rem);
+  row-gap: clamp(0.9rem, 2vw, 1.5rem);
+  padding: var(--esg-inset);
+  padding-bottom: 0;
+}
+
+#esg .case-study {
+  padding: clamp(0.9rem, 2vw, 1.5rem) var(--esg-inset) var(--esg-inset);
+  gap: 1rem;
+}
+
+
+@media (max-width: 900px) {
+  .esg-spec dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .esg-spec dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

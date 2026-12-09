@@ -1,0 +1,90 @@
+{
+  "Boston": [
+    {
+      "date": "2025-07-01",
+      "high": 87.0,
+      "low": 69.7,
+      "precipitation": 0.134
+    },
+    {
+      "date": "2025-07-02",
+      "high": 80.8,
+      "low": 70.3,
+      "precipitation": 0.028
+    },
+    {
+      "date": "2025-07-03",
+      "high": 84.7,
+      "low": 66.7,
+      "precipitation": 0.0
+    },
+    {
+      "date": "2025-07-04",
+      "high": 77.8,
+      "low": 64.1,
+      "precipitation": 0.0
+    },
+    {
+      "date": "2025-07-05",
+      "high": 79.9,
+      "low": 61.4,
+      "precipitation": 0.0
+    },
+    {
+      "date": "2025-07-06",
+      "high": 88.2,
+      "low": 68.1,
+      "precipitation": 0.0
+    },
+    {
+      "date": "2025-07-07",
+      "high": 84.3,
+      "low": 71.7,
+      "precipitation": 0.051
+    }
+  ],
+  "Austin": [
+    {
+      "date": "2025-07-01",
+      "high": 96.9,
+      "low": 73.4,
+      "precipitation": 0.0
+    },
+    {
+      "date": "2025-07-02",
+      "high": 93.8,
+      "low": 76.8,
+      "precipitation": 0.028
+    },
+    {
+      "date": "2025-07-03",
+      "high": 88.3,
+      "low": 76.8,
+      "precipitation": 0.563
+    },
+    {
+      "date": "2025-07-04",
+      "high": 81.2,
+      "low": 76.2,
+      "precipitation": 1.693
+    },
+    {
+      "date": "2025-07-05",
+      "high": 80.8,
+      "low": 75.2,
+      "precipitation": 2.673
+    },
+    {
+      "date": "2025-07-06",
+      "high": 87.9,
+      "low": 74.4,
+      "precipitation": 0.098
+    },
+    {
+      "date": "2025-07-07",
+      "high": 89.1,
+      "low": 75.6,
+      "precipitation": 0.677
+    }
+  ]
+}

@@ -296,18 +296,6 @@
     schedule();
   }, { passive:true });
 
-  const reveal = new IntersectionObserver(entries => {
-    let order = 0;
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      if (canAnimate()) {
-        entry.target.style.setProperty("--reveal-delay", `${Math.min(120, order++ * 26)}ms`);
-        entry.target.classList.add("is-revealed");
-      }
-      reveal.unobserve(entry.target);
-    });
-  }, { threshold: .06 });
-  document.querySelectorAll(".reveal,.hero-copy").forEach(el => reveal.observe(el));
   const onscreen = new IntersectionObserver(entries => {
     entries.forEach(entry => entry.target.classList.toggle("motion-visible",entry.isIntersecting));
   });

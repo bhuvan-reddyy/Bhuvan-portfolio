@@ -1,0 +1,132 @@
+.h1b-cap-body {
+  padding: clamp(.75rem, 3vw, 1.3rem);
+}
+
+.h1b-average:not([hidden]),
+.h1b-cap-links,
+.h1b-metric-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+}
+
+.h1b-average strong {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.h1b-year-controls:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .7rem;
+  margin: 1rem 0;
+}
+
+.h1b-year-controls label {
+  display: grid;
+  gap: .25rem;
+}
+
+.h1b-year-controls select {
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+  padding: .35rem .5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.h1b-metric {
+  padding-block: .7rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.h1b-metric-heading {
+  justify-content: space-between;
+  margin-bottom: .25rem;
+}
+
+.h1b-metric-heading h5 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.h1b-bar-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) minmax(5.5rem, max-content);
+  align-items: center;
+  gap: .55rem;
+  padding-block: .15rem;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.h1b-bar-row strong {
+  text-align: right;
+}
+
+.h1b-bar-track {
+  height: .52rem;
+  overflow: hidden;
+  border-radius: .3rem;
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+
+.h1b-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  transition: width 520ms cubic-bezier(.22,.8,.24,1);
+}
+
+.h1b-bar-baseline .h1b-bar-fill {
+  opacity: .45;
+}
+
+.h1b-cap details {
+  margin-block: .7rem;
+}
+
+.h1b-cap-links a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.h1b-cap-links a,
+.h1b-cap summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.h1b-cap [data-cap-share-status] {
+  overflow-wrap: anywhere;
+}
+
+.h1b-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.motion-paused .h1b-bar-fill,
+.recruiter-view .h1b-bar-fill {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h1b-bar-fill { transition: none; }
+}
+
+.h1b-result {
+  margin-block: .7rem;
+  color: #eaf4fa;
+  font-weight: 650;
+}

@@ -6,3 +6,7 @@
 /projects/staysphere/guest/.angular/
 /projects/staysphere/guest/dist/
 /projects/staysphere/guest/node_modules/
+
+/node_modules/
+/dist/
+/.vite/

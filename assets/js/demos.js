@@ -112,34 +112,6 @@
     search.closest("label").hidden = area === "workflow";
   }).render();
 
-  const runs = [
-    { id:"ESG-201", source:"Sample API feed", stage:"CRD delivery", status:"Delivered", checks:"Required fields passed", history:"Extracted → transformed → validated → delivered" },
-    { id:"ESG-202", source:"Sample ODS feed", stage:"Validation", status:"Review", checks:"Missing sample sector", history:"Extracted → transformed → awaiting review" },
-    { id:"ESG-203", source:"Sample Oracle feed", stage:"Extraction", status:"Queued", checks:"Pending validation", history:"Queued for extraction" },
-    { id:"ESG-204", source:"Sample Eagle feed", stage:"CRD delivery", status:"Delivered", checks:"Reconciliation passed", history:"Extracted → validated → reconciled → delivered" },
-    { id:"ESG-205", source:"Sample Snowflake feed", stage:"Validation", status:"Review", checks:"Duplicate sample issuer", history:"Extracted → transformed → exception recorded" },
-  ];
-  setup("esg",(form,output) => {
-    const { search, status } = form.elements;
-    const query = search.value.trim().toLowerCase();
-    const matches = runs.filter(row => (!status.value || row.status === status.value) && `${row.id} ${row.source}`.toLowerCase().includes(query));
-    output.replaceChildren(metrics([
-      ["Matching lists",matches.length],["Delivered",matches.filter(run=>run.status==="Delivered").length],
-      ["Integration",matches.some(run=>run.status==="Review")?"Review":"No alerts"],
-    ]));
-    if (!matches.length) {
-      output.append(element("p","No fictional lists match these filters."));
-      return;
-    }
-    output.append(table("Synthetic processing activity",["List / source","Stage","Status"],matches.map(run=>[`${run.id} · ${run.source}`,run.stage,run.status])));
-    const trace = element("details");
-    trace.append(element("summary","Validation & processing history"));
-    const list = element("ul",null,"detail-body");
-    matches.forEach(run=>list.append(element("li",`${run.id} · ${run.checks} · ${run.history}`)));
-    trace.append(list);
-    output.append(trace);
-  }).render();
-
   const listings = [
     { id:"BOS-11", name:"Beacon Loft", city:"Boston", guests:2, rate:185, category:"Apartment", amenities:["Workspace","Kitchen"] },
     { id:"BOS-12", name:"Harbor Townhouse", city:"Boston", guests:6, rate:315, category:"House", amenities:["Parking","Kitchen"] },

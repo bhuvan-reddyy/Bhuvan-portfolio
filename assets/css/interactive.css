@@ -346,3 +346,39 @@ html:has(.portfolio-dialog[open]) { overflow: hidden; }
   .fact-enter, .terminal-visible .terminal-output::after, .touch-ripple { animation: none; }
   .portfolio-mobile :is(.button,.mobile-nav a,.mobile-nav button,.mobile-feature):active { transform: none; }
 }
+
+/* Opening an architecture step sends a single pulse toward the next step. */
+.featured-case .diagram li:has(> details[open]) > details {
+  border-color: var(--project-accent);
+}
+
+.featured-case .diagram li:has(> details[open]) + li > details {
+  border-color: color-mix(in srgb, var(--project-accent) 50%, #4a4a4a);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused, .recruiter-view) .featured-case .diagram li:has(> details[open]) + li > details {
+    animation: diagram-handoff 900ms ease-out;
+  }
+}
+
+@keyframes diagram-handoff {
+  0% { box-shadow: inset 0 0 0 0 transparent; }
+  25% { box-shadow: inset 4px 0 0 0 var(--project-accent); }
+  100% { box-shadow: inset 0 0 0 0 transparent; }
+}
+
+.project-sample {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.project-sample > summary {
+  min-height: 44px;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line-bright);
+  border-radius: .5rem;
+  font-weight: 650;
+}
+
+.project-sample[open] > summary { margin-bottom: .65rem; }

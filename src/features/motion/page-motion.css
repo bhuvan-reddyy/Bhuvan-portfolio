@@ -1,0 +1,126 @@
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused, .recruiter-view) {
+    --entrance-ease: cubic-bezier(0.2, 0.73, 0.22, 1);
+  }
+  html:not(.motion-paused, .recruiter-view)
+    .hero-copy.motion-entered
+    > :is(
+      .hero-name,
+      h1,
+      .hero-role,
+      .hero-statement,
+      .hero-summary,
+      .current,
+      .actions
+    ) {
+    animation: page-rise 0.64s var(--entrance-ease) var(--hero-enter-delay, 0ms)
+      backwards;
+  }
+
+  html:not(.motion-paused, .recruiter-view) .hero-copy > h1 {
+    --hero-enter-delay: 65ms;
+  }
+  html:not(.motion-paused, .recruiter-view)
+    .hero-copy
+    > :is(.hero-role, .hero-statement) {
+    --hero-enter-delay: 125ms;
+  }
+  html:not(.motion-paused, .recruiter-view)
+    .hero-copy
+    > :is(.hero-summary, .current) {
+    --hero-enter-delay: 180ms;
+  }
+  html:not(.motion-paused, .recruiter-view) .hero-copy > .actions {
+    --hero-enter-delay: 235ms;
+  }
+
+  html:not(.motion-paused, .recruiter-view)
+    :is(.section-heading, .pulse-heading, .feature-copy).motion-entered
+    :is(h2, h3) {
+    animation: heading-unfold 0.66s var(--entrance-ease) backwards;
+  }
+
+  html:not(.motion-paused, .recruiter-view)
+    :is(.card.reveal, .case-console).motion-entered {
+    animation: page-rise 0.54s var(--entrance-ease) var(--entrance-delay, 0ms)
+      backwards;
+  }
+
+  html:not(.motion-paused, .recruiter-view)
+    .visual-reveal.motion-entered
+    > :is(.visual-trigger, a)::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background: linear-gradient(
+      110deg,
+      #0e1319,
+      #243546 82%,
+      var(--project-accent, #a4bfd8)
+    );
+    animation: cover-wipe 0.76s var(--entrance-ease) forwards;
+  }
+
+  html:not(.motion-paused, .recruiter-view)
+    :is(.diagram, .pipeline).motion-entered
+    > li {
+    animation: diagram-arrive 0.42s var(--entrance-ease) var(--node-delay, 0ms)
+      backwards;
+  }
+
+  :is(.diagram, .pipeline) > li:nth-child(2) {
+    --node-delay: 42ms;
+  }
+  :is(.diagram, .pipeline) > li:nth-child(3) {
+    --node-delay: 84ms;
+  }
+  :is(.diagram, .pipeline) > li:nth-child(4) {
+    --node-delay: 126ms;
+  }
+  :is(.diagram, .pipeline) > li:nth-child(5) {
+    --node-delay: 168ms;
+  }
+  :is(.diagram, .pipeline) > li:nth-child(n + 6) {
+    --node-delay: 210ms;
+  }
+}
+
+.scroll-progress {
+  background: linear-gradient(90deg, #415a74, #a6c9de 82%, #eefaff);
+}
+
+@keyframes page-rise {
+  from {
+    opacity: 0.35;
+    translate: 0 14px;
+  }
+}
+
+@keyframes heading-unfold {
+  from {
+    opacity: 0.64;
+    translate: 0 0.22em;
+    clip-path: inset(60% -12% -35%);
+  }
+  to {
+    clip-path: inset(-20% -12% -35%);
+  }
+}
+
+@keyframes cover-wipe {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes diagram-arrive {
+  from {
+    opacity: 0.4;
+    translate: 0 8px;
+  }
+}

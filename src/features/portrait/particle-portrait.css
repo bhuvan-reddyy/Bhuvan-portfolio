@@ -1,0 +1,135 @@
+.hero.portrait-hero {
+  --hero-shadow: #080a0d;
+  --hero-highlight: #c9dce8;
+  background: radial-gradient(
+    ellipse at 74% 39%,
+    #121b26,
+    var(--hero-shadow) 58%,
+    #080808 88%
+  );
+}
+
+.portrait-hero .hero-backdrop {
+  display: none;
+}
+
+.portrait-hero .particle-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  transform: none;
+  pointer-events: none;
+}
+
+.portrait-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, #0007 23%, #000 53%);
+}
+
+.portrait-source {
+  position: absolute;
+  top: 8%;
+  right: 0;
+  width: min(72%, 920px);
+  height: 92%;
+  object-fit: cover;
+  object-position: center 33%;
+  opacity: 0.68;
+  filter: grayscale(1) sepia(0.2) hue-rotate(155deg) saturate(1.35);
+  mask-image: radial-gradient(ellipse at 61% 49%, black 18%, transparent 73%);
+}
+
+[data-portrait-ready="true"] .portrait-source {
+  opacity: 0;
+}
+
+.portrait-hero .hero-inner {
+  position: relative;
+}
+
+.portrait-hero .hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.portrait-hero .hero-copy {
+  width: min(100%, 36rem);
+  padding-top: clamp(0.75rem, 5svh, 4.5rem);
+}
+
+.portrait-hero .hero-copy > :is(h1, p) {
+  text-shadow:
+    0 2px 20px var(--hero-shadow),
+    0 1px 4px var(--hero-shadow);
+}
+
+.portrait-hero .gradient-text {
+  color: var(--hero-highlight);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+@media (min-width: 769px) {
+  .portrait-hero .hero-bottom {
+    margin-top: clamp(19px, 3.2vw, 40px);
+  }
+}
+
+.portrait-hero .hero-summary {
+  max-width: 47ch;
+}
+
+.portrait-hero .portrait-replay {
+  margin-block: 0.6rem;
+  min-height: 44px;
+  color: var(--hero-highlight);
+  border-color: #7e9bb862;
+  background: #111923e8;
+}
+
+.portrait-hero:has([data-portrait-ready="false"]) .portrait-replay,
+.motion-paused .portrait-replay,
+.recruiter-view .portrait-replay {
+  display: none;
+}
+
+.recruiter-view .particle-portrait {
+  opacity: 0.35;
+}
+
+@media (max-width: 768px) {
+  .portfolio-mobile .hero.portrait-hero {
+    padding-top: clamp(223px, calc(39svh - 12px), 318px);
+  }
+  .portfolio-mobile .portrait-hero .hero-copy {
+    padding-top: 0;
+  }
+  .portfolio-mobile .portrait-hero h1 {
+    padding-inline-end: 0;
+  }
+  .portfolio-mobile .portrait-hero .hero-role {
+    max-width: 100%;
+  }
+  .portrait-hero .portrait-particles {
+    height: clamp(290px, 48svh, 400px);
+    mask-image: linear-gradient(#000 52%, #000a 73%, transparent 100%);
+  }
+  .portrait-source {
+    top: 6%;
+    height: 48%;
+    width: 100%;
+    mask-image: radial-gradient(ellipse at 55% 40%, black 17%, transparent 73%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-hero .portrait-replay {
+    display: none;
+  }
+}
